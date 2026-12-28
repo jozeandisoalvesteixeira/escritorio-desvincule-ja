@@ -44,6 +44,9 @@ button.gold{background:#C9A24A;border-color:#C9A24A;color:#13244A}
 .toast{position:absolute;top:118px;left:50%;transform:translateX(-50%);background:rgba(19,36,74,.92);color:#fff;font-size:12px;padding:8px 14px;border-radius:10px;z-index:7;display:none;white-space:nowrap}
 #photo{position:absolute;top:118px;right:10px;background:rgba(19,36,74,.92);color:#fff;font-size:12px;padding:8px 12px;border-radius:10px;z-index:4;display:none}
 #loading{position:absolute;inset:56px 0 0 0;display:flex;align-items:center;justify-content:center;font-weight:600;background:#DDE3EA;z-index:9}
+.est{display:grid;gap:8px}.est button{display:grid;gap:4px;text-align:left;padding:12px;border-radius:14px;border:1px solid rgba(0,0,0,.12);background:#fff;color:#13244A;font:inherit;cursor:pointer}
+.est button.on{border:2px solid #C9A24A;background:#FBF7EE}.est .sw{display:flex;gap:4px}.est .sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+.est b{font-size:15px}.est b em{font-style:normal;font-size:11px;background:#13244A;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}.est small{font-size:12.5px;opacity:.75;line-height:1.35}
 </style>
 <script type="importmap">
 {"imports":{
@@ -64,6 +67,7 @@ button.gold{background:#C9A24A;border-color:#C9A24A;color:#13244A}
 <div id="loading">Carregando o escritório…</div>
 <div class="top">
   <button id="bWalk">🚶 Caminhar</button>
+  <button id="bEst">Estilos</button>
   <button id="bAdd" class="gold">+ Móvel</button>
   <button id="bOpts">Opções</button>
   <button id="bSave">Salvar</button>
@@ -168,11 +172,18 @@ const mat={
   ground:S('#ffffff',{map:noiseTex('#C9CCCF',.18,512),roughness:.95})
 };
 mat.ground.map.repeat.set(20,20);
+function marbleTex(base,vein){return canvasTex(1024,512,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);
+  for(let k=0;k<16;k++){g.strokeStyle=vein.replace('A',(.10+rnd()*.2).toFixed(2));g.lineWidth=.8+rnd()*2.4;g.beginPath();let x=rnd()*w,y=rnd()*h;g.moveTo(x,y);
+    for(let q=0;q<5;q++){g.bezierCurveTo(x+rnd()*200-100,y+rnd()*120-60,x+rnd()*300-150,y+rnd()*160-80,x+=rnd()*320-100,y+=rnd()*140-70);}g.stroke();}});}
+mat.walnut=S('#ffffff',{map:woodTex('#7A5136','#4A2E1C'),roughness:.42});mat.oak=S('#ffffff',{map:woodTex('#D6B88F','#A9875F'),roughness:.5});
+mat.darkwood=S('#ffffff',{map:woodTex('#4A3022','#24160E'),roughness:.42});
+mat.marble=S('#ffffff',{map:marbleTex('#F3F1EC','rgba(140,130,118,A)'),roughness:.12});mat.blackTop=S('#ffffff',{map:marbleTex('#17181B','rgba(200,190,175,A)'),roughness:.12});
+const boucleFab=noiseTex('#E2E2E2',.55,256);const KMAT={walnut:1,oak:1,darkwood:1,marble:1,blackTop:1};const topMat=k=>mat[k]||mat.quartz;
 const METALS={dourado:{name:'Dourado',m:S('#C9A24A',{metalness:1,roughness:.26}),c:'#C9A24A'},preto:{name:'Preto fosco',m:S('#1B1C20',{metalness:.6,roughness:.4}),c:'#1B1C20'},cromado:{name:'Cromado',m:S('#E3E6EA',{metalness:1,roughness:.12}),c:'#D5D9DE'}};
 const logoTex=new THREE.TextureLoader().load('logo.png');logoTex.colorSpace=THREE.SRGBColorSpace;
 const logoMat=new THREE.MeshBasicMaterial({map:logoTex,transparent:true,toneMapped:false});
 function mainMat(kind,color){
-  const o={fabric:{map:neutralFab,roughness:.92},gloss:{roughness:.22},matte:{roughness:.6},quartz:{roughness:.16},pot:{roughness:.55},rug:{map:neutralRug,roughness:1},leather:{roughness:.5}}[kind]||{};
+  const o={fabric:{map:neutralFab,roughness:.92},gloss:{roughness:.22},matte:{roughness:.6},quartz:{roughness:.16},pot:{roughness:.55},rug:{map:neutralRug,roughness:1},leather:{roughness:.5},boucle:{map:boucleFab,roughness:1}}[kind]||{};
   return S(color,o);}
 
 // ---------- paredes pintáveis ----------
@@ -180,6 +191,7 @@ const WALLDEF={'sala1-destaque':'#1E2F57','sala2-destaque':'#1E2F57','sala3-dest
  'sala1-fundo':'#D8DFEA','sala2-fundo':'#D8DFEA','sala3-fundo':'#D8DFEA','sala4-fundo':'#D8DFEA',
  'sala1-porta':'#F4EFE7','sala2-porta':'#F4EFE7','sala3-porta':'#F4EFE7','sala4-porta':'#F4EFE7',
  'corredor-salas':'#1E2F57','reuniao-frente':'#1E2F57','externa':'#ECE7DE','rec-lateral':'#F8F6F2','forro':'#FFFFFF'};
+const WALLDEF0=Object.assign({},WALLDEF);
 const WALLNAME=id=>({'ripado-recepcao':'Ripado da recepção','ripado-reuniao':'Ripado da sala de reunião','corredor-salas':'Parede do corredor (lado das salas)','reuniao-frente':'Parede da porta – reunião','externa':'Paredes externas (internas do prédio)','rec-lateral':'Parede lateral da recepção','forro':'Forro'}[id]||
   id.replace(/sala(\d)-(\w+)/,(m,n,k)=>`Sala 0${n} – parede ${({destaque:'do quadro',fundo:'do armário',porta:'da porta'})[k]}`));
 const wallMats={};
@@ -193,9 +205,43 @@ function applyRip(id){const m=ripMats[id];if(!m)return;const v=(state.rip||{})[i
   if(RIPFIN[v]){ripTex[v]=ripTex[v]||woodTex(...RIPFIN[v].c);m.map=ripTex[v];m.color.set('#ffffff');m.metalness=0;m.roughness=.55;}
   else{m.map=null;m.color.set(v);const gold=v.toLowerCase()==='#c9a24a';m.metalness=gold?.8:0;m.roughness=gold?.3:.5;}m.needsUpdate=true;}
 // ---------- estado ----------
-const KEY='dj-escritorio-editor-v2';
+const KEY='dj-escritorio-editor-v3';
 let state;
 let uid=1;
+
+// ---------- estilos de móveis ----------
+const PRINCIPAL='moderno';
+const DEST=(c,c2)=>({'sala1-destaque':c,'sala2-destaque':c,'sala3-destaque':c,'sala4-destaque':c,'corredor-salas':c2||c,'reuniao-frente':c2||c});
+const ESTILOS={
+ moderno:{n:'Moderno Dourado',d:'Poltronas curvas em bouclé, nogueira, pedra branca e couro caramelo. É o visual das fotos.',sw:['#ECE6DB','#7A5136','#13244A','#6E4126','#C9A24A'],
+  arm:'curva',sofaProc:1,counterStripes:1,counterTop:'marble',deskTop:'walnut',mtable:'oval',mtTop:'marble',pillow:'#C9A24A',rip:'nogueira',floor:'ceramica',walls:{},
+  cat:{poltrona:['boucle','#ECE6DB','dourado'],sofa:['boucle','#E6DFD3','dourado'],cadeiraExec:['leather','#1C1C1E','preto'],cadeiraVis:['boucle','#D8D4CD','dourado'],
+   cadeiraReuniao:['leather','#6E4126','preto'],armario:['walnut',null,'dourado'],aparador:['walnut',null,'dourado'],mesa:['walnut',null,'dourado'],balcao:['gloss','#13244A','dourado'],
+   plantaG:['pot','#EEECE7','dourado'],plantaP:['pot','#EEECE7','dourado'],tapete:['rug','#D9D3C8'],mesaCentro:['marble',null,'dourado'],mesaLateral:['marble',null,'dourado'],
+   cafe:['walnut',null,'dourado'],estante:['walnut',null,'dourado'],impressora:['walnut',null,'dourado']}},
+ minimalista:{n:'Minimalista Nórdico',d:'Carvalho claro, linho e preto fosco, paredes em tons de areia. Leve e silencioso.',sw:['#D6B88F','#CFC7BA','#2E2E30','#C9C3B8','#F2F0EC'],
+  arm:'quadrada',sofaProc:1,counterStripes:0,counterTop:'oak',deskTop:'oak',mtable:'rect',mtTop:'oak',pillow:'#8F8A82',rip:'madeiraClara',floor:'ceramica',walls:DEST('#C9C3B8','#BDB6AA'),
+  cat:{poltrona:['fabric','#CFC7BA','preto'],sofa:['fabric','#BFB8AC','preto'],cadeiraExec:['fabric','#3A3A3C','preto'],cadeiraVis:['fabric','#CFC7BA','preto'],
+   cadeiraReuniao:['fabric','#8F8A82','preto'],armario:['oak',null,'preto'],aparador:['oak',null,'preto'],mesa:['oak',null,'preto'],balcao:['matte','#F2F0EC','preto'],
+   painelLogo:['matte','#2B2B2D','preto'],plantaG:['pot','#2E2E30','preto'],plantaP:['pot','#2E2E30','preto'],tapete:['rug','#E4DFD6'],mesaCentro:['oak',null,'preto'],mesaLateral:['oak',null,'preto'],
+   cafe:['oak',null,'preto'],estante:['oak',null,'preto'],impressora:['oak',null,'preto'],lixeira:['matte','#2E2E30','preto']}},
+ executivo:{n:'Executivo Black',d:'Couro preto, madeira escura e pedra negra, com detalhes dourados. Sóbrio e imponente.',sw:['#151517','#4A3022','#2A2B2F','#3A2A22','#C9A24A'],
+  arm:'quadrada',sofaProc:1,counterStripes:1,counterTop:'blackTop',deskTop:'darkwood',mtable:'oval',mtTop:'blackTop',pillow:'#C9A24A',rip:'nogueira',floor:'ceramica',walls:DEST('#2A2B2F'),
+  cat:{poltrona:['leather','#232325','dourado'],sofa:['leather','#232325','dourado'],cadeiraExec:['leather','#141416','dourado'],cadeiraVis:['leather','#3A2A22','dourado'],
+   cadeiraReuniao:['leather','#141416','cromado'],armario:['darkwood',null,'dourado'],aparador:['darkwood',null,'dourado'],mesa:['darkwood',null,'dourado'],balcao:['gloss','#151517','dourado'],
+   painelLogo:['matte','#151517','dourado'],plantaG:['pot','#1B1B1D','dourado'],plantaP:['pot','#1B1B1D','dourado'],tapete:['rug','#3A3A3D'],mesaCentro:['blackTop',null,'dourado'],mesaLateral:['blackTop',null,'dourado'],
+   cafe:['darkwood',null,'dourado'],estante:['darkwood',null,'dourado'],impressora:['darkwood',null,'dourado']}},
+ natural:{n:'Natural Orgânico',d:'Verde sálvia, freijó, linho e vasos de terracota. Acolhedor e cheio de verde.',sw:['#7D8B6A','#A47A52','#D8CBB4','#B5653F','#EEE8DC'],
+  arm:'curva',sofaProc:1,counterStripes:0,counterTop:'oak',deskTop:'oak',mtable:'oval',mtTop:'oak',pillow:'#B5653F',rip:'freijo',floor:'ceramica',walls:DEST('#6E7B5E','#7D8B6A'),
+  cat:{poltrona:['fabric','#D8CBB4','preto'],sofa:['fabric','#7D8B6A','preto'],cadeiraExec:['fabric','#5F6C50','preto'],cadeiraVis:['fabric','#D8CBB4','preto'],
+   cadeiraReuniao:['leather','#B07A4F','preto'],armario:['oak',null,'preto'],aparador:['oak',null,'preto'],mesa:['oak',null,'preto'],balcao:['matte','#7D8B6A','dourado'],
+   painelLogo:['matte','#4E5A42','dourado'],plantaG:['pot','#B5653F','preto'],plantaP:['pot','#B5653F','preto'],tapete:['rug','#D9CDB5'],mesaCentro:['oak',null,'preto'],mesaLateral:['oak',null,'preto'],
+   cafe:['oak',null,'preto'],estante:['oak',null,'preto'],impressora:['oak',null,'preto']}},
+ classico:{n:'Clássico Azul e Dourado',d:'O projeto anterior: veludo azul-marinho, poltronas douradas e quartzo branco.',sw:['#13244A','#1F3263','#C49A45','#F6F5F2','#6A4630'],
+  arm:'asset',sofaProc:0,counterStripes:0,counterTop:'quartz',deskTop:'quartz',mtable:'rect',mtTop:'quartz',pillow:'#C9A24A',rip:'madeiraEscura',floor:'ceramica',walls:{},
+  cat:{cadeiraReuniao:['fabric','#1F3263','dourado']}}
+};
+let STY=ESTILOS[PRINCIPAL];const CAT0={};
 function defaultState(){
   const it=[];const A=(type,x,z,rot=0,o={})=>it.push(Object.assign({id:uid++,type,x,z,rot},o));
   ZS.slice(0,NS).forEach((z0,i)=>{const z1=ZS[i+1],m=(z0+z1)/2;
@@ -211,10 +257,10 @@ function defaultState(){
   A('plantaG',.85,.42);A('plantaG',5.12,.42);A('plantaP',2.2,4.25);
   const zc=(ZR+L)/2-.1;
   A('tv',2.75,L-.12,Math.PI,{y:1.62});A('aparador',2.75,L-.33,Math.PI,{w:2.1});
-  A('mesaReuniao',2.85,zc);[1.8,2.5,3.2,3.9].forEach(x=>{A('cadeiraExec',x,zc-.85,0);A('cadeiraExec',x,zc+.85,Math.PI);});
-  A('cadeiraExec',4.7,zc,-Math.PI/2);A('pendente',2.85,zc,0,{y:1.95});
+  A('mesaReuniao',2.85,zc);[1.8,2.5,3.2,3.9].forEach(x=>{A('cadeiraReuniao',x,zc-.85,0);A('cadeiraReuniao',x,zc+.85,Math.PI);});
+  A('cadeiraReuniao',4.7,zc,-Math.PI/2);A('pendente',2.85,zc,0,{y:1.95});
   A('plantaG',5.1,13.02);A('plantaG',5.08,15.5);A('plantaG',.85,15.5);
-  return {v:1,glassFix:1,floorFix:1,corr:'L',glass:'L',floor:'ceramica',recFinish:'liso',walls:{},items:it};}
+  const E=ESTILOS[PRINCIPAL];return {v:1,estilo:PRINCIPAL,glassFix:1,floorFix:1,corr:'L',glass:'L',floor:E.floor,rip:{'ripado-recepcao':E.rip,'ripado-reuniao':E.rip},recFinish:'liso',walls:{},items:it};}
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1&&Array.isArray(s.items)){if(s.glassFix!==1){s.glass=s.corr||'L';s.glassFix=1;}if(s.floorFix!==1){s.floor='ceramica';s.floorFix=1;}state=s;}}catch(e){}
 if(!state)state=defaultState();
 uid=Math.max(0,...state.items.map(i=>i.id))+1;
@@ -247,14 +293,14 @@ function monitor(g,x,y,z,r){const k=new THREE.Group();
   rb(.6,.36,.022,.008,mat.blackMetal,0,.36,-.04,k);box(.58,.34,.002,mat.screen,0,.36,-.028,k);
   rb(.42,.016,.14,.005,mat.whiteMat,0,.008,.2,k);rb(.06,.02,.1,.01,mat.whiteMat,.3,.01,.2,k);place(k,x,z,r,g,y);}
 function desk(m,w=1.4,d=.7){const g=new THREE.Group();
-  rb(w,.035,d,.01,mat.quartz,0,.745,0,g);
+  rb(w,.035,d,.01,topMat(STY.deskTop),0,.745,0,g);
   [-1,1].forEach(s=>{rb(.04,.72,.04,.01,m.metal,s*(w/2-.05),.36,d/2-.06,g);rb(.04,.72,.04,.01,m.metal,s*(w/2-.05),.36,-d/2+.06,g);rb(.04,.035,d-.12,.01,m.metal,s*(w/2-.05),.71,0,g);});
   rb(w-.14,.35,.02,.005,m.main,0,.52,-d/2+.08,g);rb(.4,.58,d-.14,.01,m.main,w/2-.3,.31,.02,g);
   [.12,.3,.46].forEach(y=>rb(.16,.012,.012,.004,m.metal,w/2-.3,y,d/2-.04,g));
   monitor(g,0,.763,.0,0);
   rb(.24,.03,.32,.004,mat.paper,-w/2+.3,.775,-.05,g);rb(.24,.012,.32,.004,mat.navy,-w/2+.32,.795,-.04,g);cyl(.035,.035,.1,m.metal,-w/2+.55,.81,-.15,g);cyl(.04,.035,.09,mat.whiteMat,-w/2+.5,.81,.12,g);
   return g;}
-function pillows(g,it,w){const pm=S(it.pillow||'#C9A24A',{map:neutralFab,roughness:.9});
+function pillows(g,it,w){const pm=S(it.pillow||STY.pillow||'#C9A24A',{map:neutralFab,roughness:.9});
   rb(.4,.4,.13,.06,pm,-w/2+.55,.56,-.05,g).rotation.set(-.3,.2,0);rb(.4,.4,.13,.06,pm,w/2-.55,.56,-.05,g).rotation.set(-.3,-.2,0);return g;}
 function sofa(m,w=2){const g=new THREE.Group();
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>cyl(.02,.014,.1,m.metal,a*(w/2-.1),.05,b*.32,g,10));
@@ -285,12 +331,16 @@ function art(m,n,w=.9,h=.6){const g=new THREE.Group();rb(w,h,.03,.004,m.metal,0,
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(w-.06,h-.06),S('#ffffff',{map:artTex(n),roughness:.8}));pl.position.z=.017;g.add(pl);return g;}
 function counter(m){const g=new THREE.Group();
   rb(1.8,1.0,.55,.03,m.main,0,.5,0,g);box(1.8,.12,.004,m.metal,0,.83,-.278,g);
-  rb(1.95,.045,.66,.012,mat.quartz,0,1.02,0,g);box(1.85,.008,.008,mat.led,0,.99,-.325,g);
+  if(STY.counterStripes)[.22,.42,.62].forEach(y=>box(1.8,.016,.006,m.metal,0,y,-.279,g));
+  rb(1.95,.045,.66,.012,topMat(STY.counterTop),0,1.02,0,g);box(1.85,.008,.008,mat.led,0,.99,-.325,g);
   monitor(g,.62,1.045,.07,-.4);return g;}
 function logoPanel(m,ctx){const g=new THREE.Group();rb(1.55,1.25,.04,.01,m.main,0,0,0,g);
   box(1.55,.012,.012,m.metal,0,.63,.02,g);box(1.55,.012,.012,m.metal,0,-.63,.02,g);
   const lg=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1),logoMat);lg.position.set(0,.02,.025);if(ctx.mir)lg.scale.x=-1;g.add(lg);return g;}
-function meetingTable(m){const g=new THREE.Group();rb(2.8,.05,1.1,.02,mat.quartz,0,.75,0,g);
+function ovalTable(m){const g=new THREE.Group(),tm=topMat(STY.mtTop);const t=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.05,72),tm);t.scale.set(1.45,1,.56);t.position.y=.75;t.castShadow=t.receiveShadow=true;g.add(t);
+  [-.78,.78].forEach(x=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.15,.24,.72,36),tm);p.scale.set(1,1,.62);p.position.set(x,.36,0);p.castShadow=p.receiveShadow=true;g.add(p);
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(.155,.155,.02,36),m.metal);r.scale.set(1,1,.62);r.position.set(x,.715,0);g.add(r);});return g;}
+function meetingTable(m){if(STY.mtable==='oval')return ovalTable(m);const g=new THREE.Group();rb(2.8,.05,1.1,.02,topMat(STY.mtTop),0,.75,0,g);
   [-1,1].forEach(s=>{rb(.12,.7,.7,.02,m.main,s*1.0,.37,0,g);box(.125,.02,.705,m.metal,s*1.0,.69,0,g);});return g;}
 function tv(){const g=new THREE.Group();rb(1.66,.95,.04,.01,mat.blackMetal,0,0,0,g);box(1.62,.91,.003,mat.screen,0,0,.022,g);return g;}
 function rug(m,w=1.5,d=2.1){const g=new THREE.Group();rb(w,.012,d,.004,m.main,0,.006,0,g);return g;}
@@ -301,11 +351,20 @@ function cooler(m){const g=new THREE.Group();cyl(.15,.15,.95,m.main,0,.48,0,g,24
 function pendantLamp(m){const g=new THREE.Group();rb(2.0,.04,.08,.01,m.metal,0,0,0,g);box(1.95,.005,.05,mat.led,0,-.022,0,g);
   [-.9,.9].forEach(s=>cyl(.003,.003,.83,mat.blackMetal,s,.43,0,g,6));return g;}
 
+function curvedArmchair(m){const g=new THREE.Group();
+  cyl(.3,.3,.04,m.metal,0,.02,0,g,40);cyl(.37,.35,.24,m.main,0,.16,0,g,40);cyl(.31,.31,.13,m.main,0,.33,.04,g,40);
+  [[.5,.3,.11],[.64,.29,.095]].forEach(([y,R,tb])=>{const pg=new THREE.Group();const t=new THREE.Mesh(new THREE.TorusGeometry(R,tb,18,48,Math.PI*1.3),m.main);
+    t.rotation.z=-Math.PI*.15;t.castShadow=t.receiveShadow=true;pg.add(t);pg.rotation.x=-Math.PI/2;pg.position.y=y;g.add(pg);});return g;}
+function meetChair(m){const g=new THREE.Group();
+  for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;const arm=rb(.3,.03,.045,.012,m.metal,Math.cos(a)*.15,.05,-Math.sin(a)*.15,g);arm.rotation.y=a;}
+  cyl(.03,.03,.36,m.metal,0,.24,0,g);rb(.54,.1,.52,.045,m.main,0,.47,.02,g);
+  const bk=rb(.52,.48,.08,.04,m.main,0,.79,-.24,g);bk.rotation.x=-.12;
+  [-1,1].forEach(s=>{rb(.07,.05,.36,.02,m.main,s*.29,.68,-.02,g);rb(.025,.18,.025,.008,m.metal,s*.29,.58,-.12,g);});return g;}
 const ASSETS={};
 function assetClone(key,scale,fabricName,item,c){const A=ASSETS[key];const k=A.scene.clone(true);k.scale.setScalar(scale);k.position.set(-A.cx*scale,0,-A.cz*scale);
-  const custom=item.main&&item.main.toLowerCase()!==c.main.toLowerCase();
+  const want=item.main||c.main,base0=(CAT0[item.type]||c).main||'';const custom=want&&want.toLowerCase()!==base0.toLowerCase();
   k.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;
-    if(o.name===fabricName){let m=A.fabric||o.material;if(custom){m=m.clone();if(key!=='planta')m.map=null;m.color.set(item.main);}else if(A.fabric)m=A.fabric;o.material=m;}});
+    if(o.name===fabricName){let m=A.fabric||o.material;if(custom){m=m.clone();m.map=null;m.color.set(want);}else if(A.fabric)m=A.fabric;o.material=m;}});
   const g=new THREE.Group();g.add(k);return g;}
 function shelf(m){const g=new THREE.Group(),w=1.2,h=1.9,d=.35;
   [-1,1].forEach(s=>rb(.03,h,d,.005,m.metal,s*(w/2-.015),h/2,0,g));[0,.45,.9,1.35,1.8].forEach(y=>rb(w,.025,d,.005,m.main,0,y+.05,0,g));
@@ -322,9 +381,10 @@ function coatRack(m){const g=new THREE.Group();cyl(.2,.2,.02,m.metal,0,.01,0,g,2
 const CAT={
   mesa:{name:'Mesa com computador',kind:'gloss',main:'#13244A',metal:'dourado',build:(m)=>desk(m)},
   cadeiraExec:{name:'Cadeira executiva',kind:'fabric',main:'#1F3263',metal:'dourado',build:officeChair},
+  cadeiraReuniao:{name:'Cadeira de reunião',kind:'leather',main:'#1F3263',metal:'dourado',build:meetChair},
   cadeiraVis:{name:'Cadeira de visitante',kind:'fabric',main:'#1F3263',metal:'dourado',build:guestChair},
-  sofa:{name:'Sofá de veludo',kind:'fabric',main:'#1F3263',metal:'dourado',build:(m,it,ctx)=>pillows(ASSETS.sofa?assetClone('sofa',(it.w||2)/2.19,'GlamVelvetSofa_fabric',it,CAT.sofa):sofa(m,it.w||2),it,it.w||2)},
-  poltrona:{name:'Poltrona de veludo',kind:'fabric',main:'#C49A45',metal:'preto',build:(m,it)=>ASSETS.poltrona?assetClone('poltrona',1.0,'SheenChair_fabric',it,CAT.poltrona):armchair(m)},
+  sofa:{name:'Sofá de veludo',kind:'fabric',main:'#1F3263',metal:'dourado',build:(m,it,ctx)=>pillows(ASSETS.sofa&&!STY.sofaProc?assetClone('sofa',(it.w||2)/2.19,'GlamVelvetSofa_fabric',it,CAT.sofa):sofa(m,it.w||2),it,it.w||2)},
+  poltrona:{name:'Poltrona de veludo',kind:'fabric',main:'#C49A45',metal:'preto',build:(m,it)=>STY.arm==='curva'?curvedArmchair(m):(STY.arm==='asset'&&ASSETS.poltrona?assetClone('poltrona',1.0,'SheenChair_fabric',it,CAT.poltrona):armchair(m))},
   mesaCentro:{name:'Mesa de centro',kind:'quartz',main:'#F6F5F2',metal:'dourado',build:m=>roundTable(m,.32,.42)},
   mesaLateral:{name:'Mesa lateral',kind:'quartz',main:'#F6F5F2',metal:'dourado',build:m=>roundTable(m,.2,.5)},
   aparador:{name:'Aparador',kind:'gloss',main:'#13244A',metal:'dourado',build:(m,it)=>credenza(m,it.w||1.4)},
@@ -347,7 +407,20 @@ const CAT={
   cabideiro:{name:'Cabideiro',kind:null,metal:'dourado',build:coatRack},
   pendente:{name:'Pendente de LED',kind:null,metal:'dourado',wall:1.95,build:pendantLamp}
 };
-const ADDABLE=['estante','arCond','luminaria','impressora','lixeira','cabideiro','mesa','cadeiraExec','cadeiraVis','sofa','poltrona','mesaCentro','mesaLateral','aparador','armario','plantaG','plantaP','quadro','tv','tapete','mesaReuniao','balcao','cafe','bebedouro','pendente'];
+const ADDABLE=['cadeiraReuniao','estante','arCond','luminaria','impressora','lixeira','cabideiro','mesa','cadeiraExec','cadeiraVis','sofa','poltrona','mesaCentro','mesaLateral','aparador','armario','plantaG','plantaP','quadro','tv','tapete','mesaReuniao','balcao','cafe','bebedouro','pendente'];
+function applyStyleDefs(k){if(!ESTILOS[k])k=PRINCIPAL;STY=ESTILOS[k];
+  if(!Object.keys(CAT0).length)for(const t in CAT)CAT0[t]={kind:CAT[t].kind,main:CAT[t].main,metal:CAT[t].metal};
+  for(const t in CAT0)Object.assign(CAT[t],CAT0[t]);
+  for(const t in STY.cat){const [kd,mn,mt]=STY.cat[t];if(!CAT[t])continue;if(kd)CAT[t].kind=kd;if(mn)CAT[t].main=mn;if(mt)CAT[t].metal=mt;}
+  for(const id in WALLDEF0)WALLDEF[id]=WALLDEF0[id];Object.assign(WALLDEF,STY.walls);}
+function styleState(k){state.estilo=k;applyStyleDefs(k);state.walls={};state.rip={'ripado-recepcao':STY.rip,'ripado-reuniao':STY.rip};state.floor=STY.floor||state.floor;
+  state.items.forEach(i=>{delete i.main;delete i.metal;delete i.pillow;});}
+function setEstilo(k){styleState(k);Object.entries(wallMats).forEach(([id,m])=>m.color.set(WALLDEF[id]));Object.keys(ripMats).forEach(applyRip);applyFloor();buildSides();buildLayout();dirty();}
+{const q=new URLSearchParams(location.search).get('estilo');if(q&&ESTILOS[q]&&q!==state.estilo)styleState(q);else{if(!ESTILOS[state.estilo])state.estilo=PRINCIPAL;applyStyleDefs(state.estilo);}}
+function openEstilos(){deselect();sel={kind:'opts'};
+  openSheet(`<h3>Estilos de móveis</h3><div class="sub">Os móveis, as cores das paredes e os ripados mudam juntos. Tudo continua no mesmo lugar.</div>
+  <div class="est">${Object.entries(ESTILOS).map(([k,e])=>`<button data-e="${k}" class="${state.estilo===k?'on':''}"><span class="sw">${e.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${e.n}${k===PRINCIPAL?' <em>principal</em>':''}</b><small>${e.d}</small></button>`).join('')}</div>`);
+  sheet.querySelectorAll('.est button').forEach(b=>b.onclick=()=>{setEstilo(b.dataset.e);openEstilos();toast('Estilo aplicado: '+ESTILOS[b.dataset.e].n);});}
 
 // ---------- casca fixa ----------
 const floorMat=S('#ffffff',{roughness:.38,envMapIntensity:.9});const floorTexCache={};
@@ -447,7 +520,7 @@ function buildLayout(){
   scene.add(LG);LG.updateMatrixWorld(true);
   applyCeil();rebuildColliders();}
 function itemMats(it){const c=CAT[it.type];const m={};
-  m.main=c.kind?mainMat(c.kind,it.main||c.main):mat.whiteMat;
+  m.main=c.kind?(KMAT[c.kind]&&!it.main?mat[c.kind]:mainMat(KMAT[c.kind]?'gloss':c.kind,it.main||c.main)):mat.whiteMat;
   m.metal=(METALS[it.metal||c.metal]||METALS.dourado).m;return m;}
 function buildItem(it){const c=CAT[it.type];if(!c)return;
   const old=itemObj.get(it.id);if(old){ITEMS.remove(old);}
@@ -580,6 +653,7 @@ function addItem(type){const c=CAT[type];let p;
   state.items.push(it);buildItem(it);selectItem(it.id);dirty();}
 
 // ---------- opções ----------
+$('bEst').onclick=openEstilos;
 $('bOpts').onclick=()=>{deselect();sel={kind:'opts'};
   openSheet(`<h3>Opções do projeto</h3>
   <div class="lbl">CORREDOR</div><div class="acts" id="oC"><button data-v="L" class="${state.corr==='L'?'on':''}">À esquerda</button><button data-v="R" class="${state.corr==='R'?'on':''}">À direita</button></div>

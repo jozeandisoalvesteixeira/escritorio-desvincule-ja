@@ -38,7 +38,7 @@ header:not(.on) .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,
 </style>
 <header id="top"><div class="wrap">
   <img src="img/logo.png" alt=""><span class="nm">Desvincule Já</span>
-  <nav><a href="#voo">O escritório</a><a href="#planta">Planta</a><a href="#ambientes">Ambientes</a><a href="planta/index.html">Planta baixa</a><a href="editor/index.html">3D editável</a><a href="tour/index.html">Tour 360°</a></nav>
+  <nav><a href="#voo">O escritório</a><a href="#planta">Planta</a><a href="#ambientes">Ambientes</a><a href="#estilos">Estilos</a><a href="planta/index.html">Planta baixa</a><a href="editor/index.html">3D editável</a><a href="tour/index.html">Tour 360°</a></nav>
   <a class="btn" href="#visita">Agendar visita</a>
 </div></header>
 
@@ -147,6 +147,44 @@ header:not(.on) .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,
     <h2>Como cada ambiente vai ficar</h2>
     <div id="amb"></div>
     <p style="margin:18px 0 0;font-size:13px;color:var(--mut)">Imagens ilustrativas feitas a partir do projeto e refinadas com IA; detalhes podem variar na obra.</p>
+  </div>
+</section>
+
+
+<style>
+.estilos{padding:20px 0 110px}
+.estilos h2{font-size:clamp(40px,5.4vw,72px);margin-bottom:14px;max-width:16ch}
+.estilos .lead{max-width:62ch;color:var(--mut);margin:0 0 44px}
+.est{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.est .ei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:var(--stone)}
+.est h3{font:400 34px/1.1 "Instrument Serif",serif;margin:0 0 10px}
+.est h3 em{font:600 12px Manrope,sans-serif;font-style:normal;background:var(--gold);color:var(--navy);padding:4px 10px;border-radius:99px;vertical-align:8px;margin-left:8px}
+.est p{margin:0 0 14px;color:var(--mut)}
+.est .sw{display:flex;gap:6px;margin-bottom:18px}.est .sw i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.ghost:hover{background:var(--navy);color:#fff}
+@media(max-width:820px){.est{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<section class="estilos" id="estilos">
+  <div class="wrap">
+    <h2>Cinco estilos de móveis para escolher</h2>
+    <p class="lead">O Moderno Dourado é o estilo principal: ele aparece nas fotos, no voo de câmera, na maquete e no tour 360°. Os outros quatro estão prontos no 3D editável. Lá, o botão “Estilos” troca todos os móveis, as cores das paredes e os ripados de uma vez, sem mexer no lugar de nada.</p>
+    <article class="est pri">
+<div class="ei"><img src="img/estilos/moderno_recepcao.jpg" alt="Recepção no estilo Moderno Dourado" loading="lazy"><img src="img/estilos/moderno_reuniao.jpg" alt="Sala de reunião no estilo Moderno Dourado" loading="lazy"></div>
+<div class="et"><h3>Moderno Dourado <em>Principal</em></h3><p>Poltronas curvas em bouclé, balcão azul-marinho com frisos dourados, mesas em nogueira, mesa de reunião oval em pedra branca e cadeiras de couro caramelo.</p><div class="sw"><i style="background:#ECE6DB"></i><i style="background:#7A5136"></i><i style="background:#13244A"></i><i style="background:#6E4126"></i><i style="background:#C9A24A"></i></div>
+<a class="btn" href="editor/index.html?estilo=moderno">Ver no 3D editável</a></div></article><article class="est">
+<div class="ei"><img src="img/estilos/minimalista_recepcao.jpg" alt="Recepção no estilo Minimalista Nórdico" loading="lazy"><img src="img/estilos/minimalista_reuniao.jpg" alt="Sala de reunião no estilo Minimalista Nórdico" loading="lazy"></div>
+<div class="et"><h3>Minimalista Nórdico</h3><p>Carvalho claro, linho e preto fosco, com paredes em tons de areia. Leve e silencioso.</p><div class="sw"><i style="background:#D6B88F"></i><i style="background:#CFC7BA"></i><i style="background:#2E2E30"></i><i style="background:#C9C3B8"></i><i style="background:#F2F0EC"></i></div>
+<a class="btn ghost" href="editor/index.html?estilo=minimalista">Ver no 3D editável</a></div></article><article class="est">
+<div class="ei"><img src="img/estilos/executivo_recepcao.jpg" alt="Recepção no estilo Executivo Black" loading="lazy"><img src="img/estilos/executivo_reuniao.jpg" alt="Sala de reunião no estilo Executivo Black" loading="lazy"></div>
+<div class="et"><h3>Executivo Black</h3><p>Couro preto, madeira escura e pedra negra, com detalhes dourados. Sóbrio e imponente.</p><div class="sw"><i style="background:#151517"></i><i style="background:#4A3022"></i><i style="background:#2A2B2F"></i><i style="background:#3A2A22"></i><i style="background:#C9A24A"></i></div>
+<a class="btn ghost" href="editor/index.html?estilo=executivo">Ver no 3D editável</a></div></article><article class="est">
+<div class="ei"><img src="img/estilos/natural_recepcao.jpg" alt="Recepção no estilo Natural Orgânico" loading="lazy"><img src="img/estilos/natural_reuniao.jpg" alt="Sala de reunião no estilo Natural Orgânico" loading="lazy"></div>
+<div class="et"><h3>Natural Orgânico</h3><p>Verde sálvia, freijó, linho e vasos de terracota. Acolhedor e cheio de verde.</p><div class="sw"><i style="background:#7D8B6A"></i><i style="background:#A47A52"></i><i style="background:#D8CBB4"></i><i style="background:#B5653F"></i><i style="background:#EEE8DC"></i></div>
+<a class="btn ghost" href="editor/index.html?estilo=natural">Ver no 3D editável</a></div></article><article class="est">
+<div class="ei"><img src="img/estilos/classico_recepcao.jpg" alt="Recepção no estilo Clássico Azul e Dourado" loading="lazy"><img src="img/estilos/classico_reuniao.jpg" alt="Sala de reunião no estilo Clássico Azul e Dourado" loading="lazy"></div>
+<div class="et"><h3>Clássico Azul e Dourado</h3><p>O projeto anterior: veludo azul-marinho, poltronas douradas e quartzo branco.</p><div class="sw"><i style="background:#13244A"></i><i style="background:#1F3263"></i><i style="background:#C49A45"></i><i style="background:#F6F5F2"></i><i style="background:#6A4630"></i></div>
+<a class="btn ghost" href="editor/index.html?estilo=classico">Ver no 3D editável</a></div></article>
   </div>
 </section>
 
