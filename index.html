@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritório Desvincule Já – Le Quartier Boulevard</title>
+<meta name="claude:search" content="Site de apresentação do novo escritório de uma assessoria: capa com a fachada de vidro na galeria, voo de câmera pelo escritório controlado pelo scroll, planta 3D em corte com ambientes clicáveis, fotos realistas de cada sala e convite para agendar uma visita. Estilo vitrine imobiliária de alto padrão, em azul-marinho e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0F1E3D;--navy2:#16294F;--gold:#C9A24A;--gold2:#E3C27A;--bg:light-dark(#F6F3EC,#0B1530);--ink:light-dark(#14213D,#EEF0F5);--mut:light-dark(#5B6477,#A9B2C6);--card:light-dark(#FFFFFF,#13234A);--line:light-dark(#E4DED1,#22345E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:600}
+em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--gold2)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--navy)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+header.on{background:rgba(11,21,48,.86);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px;color:#fff}
+header img{width:40px;height:40px;object-fit:contain}
+header b{font-weight:600;font-size:15px}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+header nav a{text-decoration:none;opacity:.85}
+header .btn{min-height:38px;font-size:14px;white-space:nowrap}
+@media(max-width:760px){header nav{display:none}header .btn{margin-left:auto}}
+</style>
+<header id="top">
+  <div class="wrap">
+    <img src="img/logo.png" alt="">
+    <b>Desvincule Já Assessoria</b>
+    <nav><a href="#planta">Planta 3D</a><a href="planta/index.html">Planta baixa</a><a href="editor/index.html">3D editável</a><a href="tour/index.html">Tour 360°</a></nav>
+    <a class="btn" href="#visita">Agendar visita</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#0B1530 url(img/hero.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,48,.55) 0,rgba(11,21,48,0) 30%,rgba(11,21,48,.15) 55%,rgba(11,21,48,.92) 100%)}
+.hero .wrap{position:relative;padding-bottom:56px;width:100%}
+.hero p.k{margin:0 0 14px;color:var(--gold2);font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(38px,6.4vw,76px);max-width:14ch}
+.hero .sub{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:26px;font-size:15px}
+.hero .sub span b{display:block;font-size:26px;font-weight:600}
+.hero .act{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <p class="k">Loja 309 · Le Quartier Boulevard · Taguatinga Norte</p>
+    <h1>Um escritório feito para <em>receber bem</em> cada cliente.</h1>
+    <div class="sub">
+      <span><b>87,56 m²</b>área total</span>
+      <span><b>3</b>salas de atendimento</span>
+      <span><b>8 lugares</b>na sala de reunião</span>
+      <span><b>100%</b>fachada em vidro</span>
+    </div>
+    <div class="act"><a class="btn" href="#voo">Entrar no escritório</a><a class="btn ghost" href="tour/index.html">Tour 360°</a></div>
+  </div>
+</section>
+
+
+<style>
+.voo{position:relative;height:520vh;background:#05080F}
+.voo .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.voo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.voo .cap{position:absolute;left:0;right:0;bottom:12svh;color:#fff;text-align:center;padding:0 20px;transition:opacity .4s;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.voo .cap small{display:block;color:var(--gold2);font-weight:600;font-size:15px;margin-bottom:8px}
+.voo .cap b{display:block;font-size:clamp(30px,5vw,56px);font-weight:600;line-height:1.05}
+.voo .bar{position:absolute;left:20px;right:20px;bottom:24px;height:3px;background:rgba(255,255,255,.18);border-radius:3px}
+.voo .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px}
+.voo .ld{position:absolute;top:84px;left:50%;transform:translateX(-50%);color:#B9C3DA;font-size:13px}
+</style>
+<section class="voo" id="voo" aria-label="Voo de câmera pelo escritório">
+  <div class="pin">
+    <canvas id="cv" width="1024" height="576"></canvas>
+    <div class="ld" id="ld">Carregando o voo… 0%</div>
+    <div class="cap" id="cap"><small>Role a página</small><b>Entre no escritório</b></div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</section>
+
+<style>
+.planta{background:radial-gradient(120% 90% at 30% 40%,#1A2E5C 0,#0B1530 70%);color:#fff;padding:90px 0 80px}
+.planta .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.planta h2{font-size:clamp(32px,4.4vw,52px)}
+.planta .head p{margin:0;color:#B9C3DA;max-width:46ch}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:center}
+@media(max-width:980px){.pg{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;perspective:1400px}
+.iso{position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.iso img{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55))}
+.hs{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
+.hs i{position:absolute;inset:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.hs::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:pulse 2.2s infinite}
+.hs.on i{background:var(--gold);box-shadow:0 0 0 5px rgba(201,162,74,.35)}
+.hs span{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--navy);font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.hs:hover span,.hs.on span{opacity:1}
+@keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.card{background:rgba(15,30,61,.82);border:1px solid #2A4070;border-radius:18px;padding:24px;backdrop-filter:blur(8px)}
+.card .tag{display:inline-block;font-size:13px;color:var(--gold2);margin-bottom:6px}
+.card h3{font-size:32px}
+.card .nums{display:flex;gap:26px;margin:16px 0;padding:14px 0;border-block:1px solid #2A4070}
+.card .nums b{display:block;font-size:24px;font-weight:600}
+.card .nums span{font-size:13px;color:#A9B4CF}
+.card p{margin:0 0 14px;color:#C9D1E4;font-size:15px}
+.card ul{list-style:none;margin:0 0 18px;padding:0}
+.card li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #22355F;font-size:15px}
+.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--gold)}
+.card .act{display:flex;gap:10px;flex-wrap:wrap}
+.card .btn.ghost{color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:22px;padding-bottom:4px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2F4778;background:transparent;color:#DCE2EF;font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--navy);border-color:#fff}
+</style>
+<section class="planta" id="planta">
+  <div class="wrap">
+    <div class="head">
+      <h2>A planta, <em>em corte</em>.</h2>
+      <p>Toque em um ponto da planta para conhecer cada ambiente: medidas, móveis e fotos.</p>
+    </div>
+    <div class="pg">
+      <div class="stage" id="stage">
+        <div class="iso" id="iso"><img src="img/iso.webp" alt="Planta 3D em corte do escritório com recepção, três salas, corredor e sala de reunião" width="1920" height="1200"><div id="hs"></div></div>
+      </div>
+      <aside class="card" id="card" aria-live="polite"></aside>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+</section>
+
+<style>
+.amb{padding:90px 0}
+.amb h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:10px}
+.amb .lead{color:var(--mut);margin:0 0 28px;max-width:60ch}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.rail figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start;cursor:zoom-in}
+.rail img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;background:#1A2E5C}
+.rail figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;font-size:15px}
+.rail figcaption b{font-weight:600}
+.rail figcaption span{color:var(--mut)}
+.nav2{display:flex;gap:10px;margin-top:16px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+</style>
+<section class="amb" id="ambientes">
+  <div class="wrap">
+    <h2>Cada ambiente, <em>como vai ficar</em>.</h2>
+    <p class="lead">Imagens renderizadas a partir do projeto, com o piso cerâmico escolhido, a paleta azul-marinho e dourado e os móveis definidos.</p>
+    <div class="rail" id="rail"></div>
+    <div class="nav2"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Próxima">›</button></div>
+  </div>
+</section>
+
+<style>
+.ficha{background:var(--card);border-block:1px solid var(--line);padding:80px 0}
+.ficha h2{font-size:clamp(30px,4vw,46px);margin-bottom:30px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fg div{background:var(--card);padding:22px}
+.fg b{display:block;font-size:30px;font-weight:600;color:light-dark(var(--navy),#fff)}
+.fg b small{font-size:16px;color:var(--gold)}
+.fg span{color:var(--mut);font-size:15px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.links a{display:block;text-decoration:none;padding:20px 22px;border-radius:16px;background:var(--navy);color:#fff}
+.links a b{display:block;font-size:18px;font-weight:600}
+.links a span{color:#B9C3DA;font-size:14px}
+.links a:hover{background:var(--navy2)}
+</style>
+<section class="ficha" id="ficha">
+  <div class="wrap">
+    <h2>Ficha técnica</h2>
+    <div class="fg">
+      <div><b>87,56 <small>m²</small></b><span>5,50 × 15,92 m, loja com fachada e lateral em vidro</span></div>
+      <div><b>3 + 1</b><span>salas de atendimento de 10,67 m² e sala de reunião de 18,26 m²</span></div>
+      <div><b>5</b><span>portas de vidro de correr, entrada com 2 folhas</span></div>
+      <div><b>10</b><span>sprinklers existentes em 2 linhas, alarme sem fio por ambiente</span></div>
+      <div><b>72 × 72</b><span>piso cerâmico esmaltado cód. 75010, com rodapé</span></div>
+      <div><b>17</b><span>painéis de LED embutidos no forro de gesso</span></div>
+    </div>
+    <div class="links">
+      <a href="tour/index.html"><b>Tour 360°</b><span>Olhe em volta em cada ambiente</span></a>
+      <a href="editor/index.html"><b>3D editável</b><span>Troque móveis, cores e acabamentos</span></a>
+      <a href="planta/index.html"><b>Planta baixa</b><span>Medidas, portas, sprinklers e interruptores</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.visita{position:relative;color:#fff;padding:110px 0;background:#0B1530 url(img/r_reuniao.jpg) center/cover}
+.visita::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,21,48,.94) 0,rgba(11,21,48,.7) 55%,rgba(11,21,48,.35) 100%)}
+.visita .wrap{position:relative}
+.visita h2{font-size:clamp(36px,5vw,60px);max-width:13ch}
+.visita p{color:#C9D1E4;max-width:46ch;margin:18px 0 28px}
+.visita .act{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.visita small{color:#B9C3DA;font-size:14px}
+footer{background:#081026;color:#8E99B4;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="visita" id="visita">
+  <div class="wrap">
+    <h2>Agende uma visita ao <em>novo escritório</em>.</h2>
+    <p>Atendimento para cancelamento e devolução de seguros embutidos em financiamentos, agora em um espaço próprio no Le Quartier Boulevard.</p>
+    <div class="act"><a class="btn" href="https://wa.me/5561992067405?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20visita%20ao%20escrit%C3%B3rio%20da%20Desvincule%20J%C3%A1.">Agendar pelo WhatsApp</a><small>(61) 99206-7405 · CNB 06, Lote 04, Loja 309 – Taguatinga Norte</small></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Desvincule Já Assessoria · CNPJ 51.777.249/0001-49</span><span>Imagens ilustrativas do projeto. Sofá e poltrona: modelos 3D Wayfair (CC BY 4.0).</span></div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,10,24,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:84vh;border-radius:12px}
+.lb p{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;margin:0;font-weight:600}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto do ambiente"><img id="lbi" alt=""><p id="lbt"></p><button id="lbx" aria-label="Fechar">×</button></div>
+
+<script>
+{
+const PTS={"recepcao": [0.2653423249721527, 0.29762816429138184], "corredor": [0.582794725894928, 0.43943697214126587], "sala1": [0.38256219029426575, 0.4842159152030945], "sala2": [0.4989105761051178, 0.5792125463485718], "sala3": [0.6152589321136475, 0.6742091774940491], "reuniao": [0.7655966877937317, 0.7515178322792053]};
+const R=[
+ {k:'recepcao',n:'Recepção',tag:'Entrada pela galeria',a:'25,30 m²',d:'5,50 × 4,60 m',img:'r_recepcao',t:'recepcao',p:'Porta de vidro de correr com 2 folhas, ripado de madeira com o painel da marca e balcão azul e dourado de frente para quem entra.',it:['Balcão de atendimento com computador','Sofá azul de 3 lugares e poltronas','Mesa de centro e bancada do café','2 sprinklers e 4 painéis de LED']},
+ {k:'sala1',n:'Sala 01',tag:'Atendimento',a:'10,67 m²',d:'4,00 × 2,67 m',img:'r_sala',t:'sala',p:'Sala fechada com porta de correr de vidro e parede de destaque azul-marinho. O atendente fica de costas para a parede, de frente para o cliente.',it:['Mesa 1,40 × 0,70 com computador','Cadeira do atendente e 2 de cliente','Armário alto e lixeira','2 tomadas duplas e 2 painéis de LED']},
+ {k:'sala2',n:'Sala 02',tag:'Atendimento',a:'10,67 m²',d:'4,00 × 2,67 m',img:'r_sala',t:'sala',p:'Mesmo padrão das demais salas, com interruptor logo na entrada e sprinkler embutido no forro.',it:['Mesa 1,40 × 0,70 com computador','Cadeira do atendente e 2 de cliente','Armário alto e lixeira','Sensor de alarme sem fio']},
+ {k:'sala3',n:'Sala 03',tag:'Atendimento',a:'10,66 m²',d:'4,00 × 2,66 m',img:'r_sala',t:'sala',p:'A última sala antes da reunião, com a mesma composição de móveis e acabamentos.',it:['Mesa 1,40 × 0,70 com computador','Cadeira do atendente e 2 de cliente','Armário alto e lixeira','2 tomadas duplas e 2 painéis de LED']},
+ {k:'corredor',n:'Corredor',tag:'Circulação',a:'12,00 m²',d:'1,50 × 8,00 m',img:'r_corredor',t:'corredor',p:'Corredor ao longo da lateral de vidro, com vista para as lojas da galeria e os 3 pilares do prédio.',it:['Lateral inteira em vidro','Fita de LED no forro','3 sprinklers em linha','Portas de correr das salas']},
+ {k:'reuniao',n:'Sala de reunião',tag:'Fundo da loja',a:'18,26 m²',d:'5,50 × 3,32 m',img:'r_reuniao',t:'reuniao',p:'Sala ampla no fundo, com porta de correr de 2 folhas, ripado de madeira e TV na parede. O quadro de luz fica aqui.',it:['Mesa para 8 pessoas','TV 55" e aparador','Pendente dourado sobre a mesa','2 sprinklers e 4 painéis de LED']}
+];
+const $=i=>document.getElementById(i);
+let cur='recepcao';
+function show(k){cur=k;const r=R.find(x=>x.k===k);
+ $('card').innerHTML=`<span class="tag">${r.tag}</span><h3>${r.n}</h3><div class="nums"><div><b>${r.a}</b><span>área</span></div><div><b>${r.d}</b><span>medidas</span></div></div><p>${r.p}</p><ul>${r.it.map(x=>`<li>${x}</li>`).join('')}</ul><div class="act"><button class="btn" id="foto">Ver foto</button><a class="btn ghost" href="tour/index.html#${r.t}">Tour 360°</a></div>`;
+ $('foto').onclick=()=>openLb(r);
+ document.querySelectorAll('.hs').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));}
+$('hs').innerHTML=R.map(r=>{const p=PTS[r.k];return `<button class="hs" data-k="${r.k}" style="left:${p[0]*100}%;top:${(1-p[1])*100}%" aria-label="${r.n}"><i></i><span>${r.n}</span></button>`}).join('');
+$('tabs').innerHTML=R.map(r=>`<button data-k="${r.k}">${r.n}</button>`).join('');
+document.querySelectorAll('.hs,.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+show(cur);
+const st=$('stage'),iso=$('iso'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+iso.style.transform='rotateX(8deg)';
+if(!rm){st.addEventListener('pointermove',e=>{const b=st.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;iso.style.transform=`rotateX(${8-y*8}deg) rotateY(${x*10}deg)`});st.addEventListener('pointerleave',()=>iso.style.transform='rotateX(8deg)');}
+const G=[['r_recepcao','Recepção','25,30 m²'],['r_sala','Sala de atendimento','10,67 m²'],['r_reuniao','Sala de reunião','18,26 m²'],['r_corredor','Corredor lateral','12,00 m²'],['hero','Fachada na galeria','Loja 309']];
+$('rail').innerHTML=G.map(g=>`<figure data-i="${g[0]}" data-n="${g[1]}"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><figcaption><b>${g[1]}</b><span>${g[2]}</span></figcaption></figure>`).join('');
+document.querySelectorAll('.rail figure').forEach(f=>f.onclick=()=>openLb({img:f.dataset.i,n:f.dataset.n}));
+const rail=$('rail'),step=()=>rail.firstElementChild.getBoundingClientRect().width+18;
+$('prev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});$('next').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});rail.tabIndex=0;
+function openLb(r){$('lbi').src=`img/${r.img}.jpg`;$('lbi').alt=r.n;$('lbt').textContent=r.n;$('lb').classList.add('on');$('lbx').focus();}
+$('lbx').onclick=()=>$('lb').classList.remove('on');$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')});
+const hd=document.querySelector('header');
+
+{const N=120,cv=document.getElementById('cv'),cx=cv.getContext('2d'),fr=[],sec=document.getElementById('voo'),cap=document.getElementById('cap'),ld=document.getElementById('ld'),bar=document.getElementById('bar');
+const C=[[0,'Le Quartier Boulevard','A loja vista da galeria'],[.18,'Entrada','Porta de vidro de correr com 2 folhas'],[.32,'Recepção','Balcão, ripado e o painel da marca'],[.4,'Corredor','Lateral em vidro e portas de correr das salas'],[.72,'Sala de reunião','Mesa para 8 pessoas e TV 55"']];
+let got=0,last=-1;
+function draw(i){const im=fr[i];if(!im||!im.complete||!im.naturalWidth)return;const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}const s=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;cx.drawImage(im,(cv.width-iw)/2,(cv.height-ih)/2,iw,ih);last=i}
+for(let i=0;i<N;i++){const im=new Image();im.onload=()=>{got++;ld.textContent='Carregando o voo… '+Math.round(got/N*100)+'%';if(got===N)ld.style.display='none';if(i===0||last<0)upd()};im.src='frames/f'+String(i+1).padStart(4,'0')+'.jpg';fr.push(im)}
+function upd(){const b=sec.getBoundingClientRect(),t=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));let i=Math.round(t*(N-1));while(i>0&&!(fr[i].complete&&fr[i].naturalWidth))i--;draw(i);bar.style.width=(t*100)+'%';let c=C[0];for(const x of C)if(t>=x[0])c=x;cap.innerHTML='<small>'+c[2]+'</small><b>'+c[1]+'</b>'}
+addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',()=>{cv.width=0;upd()});}
+addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>40),{passive:true});
+}
+</script>
+</body>
+</html>

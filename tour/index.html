@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Escritório Desvincule Já – Tour 360°</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0E1A33;font-family:Inter,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+header{height:56px;background:#13244A;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:3px solid #C9A24A;position:relative;z-index:5}
+header img{height:42px;width:42px;object-fit:contain}
+header .t1{color:#fff;font-weight:700;font-size:15px;line-height:1.2}
+header .t2{color:#C9A24A;font-size:11px;font-weight:500}
+#view{position:absolute;top:56px;left:0;right:0;bottom:0;touch-action:none;cursor:grab}
+canvas{display:block}
+.rooms{position:absolute;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(transparent,rgba(14,26,51,.6));z-index:3}
+.rooms::-webkit-scrollbar{display:none}
+button{flex:0 0 auto;font:600 13px Inter,Arial,sans-serif;cursor:pointer;border-radius:22px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.92);color:#13244A;min-height:44px;padding:0 16px}
+button.on{background:#C9A24A;border-color:#C9A24A;color:#13244A}
+.hint{position:absolute;top:66px;left:50%;transform:translateX(-50%);background:rgba(19,36,74,.85);color:#fff;font-size:12px;padding:7px 12px;border-radius:10px;z-index:4;white-space:nowrap;transition:opacity .6s}
+.name{position:absolute;top:66px;left:12px;color:#fff;font-weight:700;font-size:18px;text-shadow:0 1px 6px rgba(0,0,0,.5);z-index:4}
+.credit{position:absolute;right:8px;bottom:74px;color:rgba(255,255,255,.75);font-size:10px;z-index:4;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.credit a{color:inherit}
+#load{position:absolute;inset:56px 0 0 0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;background:#0E1A33;z-index:6;transition:opacity .4s}
+</style>
+</head>
+<body>
+<a href="../index.html" style="position:fixed;right:10px;top:10px;z-index:99;background:#C9A24A;color:#13244A;font:600 13px Inter,Arial,sans-serif;text-decoration:none;padding:9px 14px;border-radius:999px">Voltar ao site</a>
+<header>
+  <img src="logo.png" alt="Desvincule Já Assessoria">
+  <div><div class="t1">Desvincule Já Assessoria</div><div class="t2">Escritório · tour 360° · 3 salas, portas de correr</div></div>
+</header>
+<div id="view"></div>
+<div class="name" id="name"></div>
+<div class="hint" id="hint">Arraste para olhar em volta · pinça para zoom</div>
+<div class="credit">Sofá e poltrona: modelos 3D Wayfair (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</div>
+<div class="rooms" id="rooms"></div>
+<div id="load">Carregando…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const ROOMS=[['recepcao','Recepção',Math.PI/2],['corredor','Corredor',Math.PI/2],['sala','Sala 01',Math.PI/2],['reuniao','Sala de reunião',Math.PI/2]];
+const VER='v3';
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(75,1,.1,100);camera.rotation.order='YXZ';
+const geo=new THREE.SphereGeometry(10,96,64);geo.scale(-1,1,1);
+const sphere=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(sphere);
+const loader=new THREE.TextureLoader();const cache={};
+let yaw=0,pitch=0,fov=75,cur=null,fade=1;
+function show(k){const r=ROOMS.find(x=>x[0]===k);cur=k;document.getElementById('name').textContent=r[1];
+  document.querySelectorAll('#rooms button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const apply=t=>{sphere.material.map=t;sphere.material.needsUpdate=true;yaw=r[2];pitch=0;fade=0;const l=document.getElementById('load');l.style.opacity=0;setTimeout(()=>l.style.display='none',400);};
+  if(cache[k])apply(cache[k]);else{const l=document.getElementById('load');l.style.display='flex';l.style.opacity=1;
+    loader.load(`pano_${k}.jpg?${VER}`,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();cache[k]=t;apply(t);});}}
+document.getElementById('rooms').innerHTML=ROOMS.map(r=>`<button data-k="${r[0]}">${r[1]}</button>`).join('');
+document.querySelectorAll('#rooms button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+const pts=new Map();let last=null,pinch=null;
+view.addEventListener('pointerdown',e=>{view.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});document.getElementById('hint').style.opacity=0;});
+view.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+  if(pts.size===1){const k=fov/75*.0042;yaw+=(e.clientX-p.x)*k;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-p.y)*k));}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)fov=Math.max(35,Math.min(95,fov*pinch/d));pinch=d;}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;};
+view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
+view.addEventListener('wheel',e=>{e.preventDefault();fov=Math.max(35,Math.min(95,fov+e.deltaY*.04));},{passive:false});
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+show(ROOMS.find(r=>r[0]===location.hash.slice(1))?location.hash.slice(1):'recepcao');
+(function loop(){requestAnimationFrame(loop);if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
+  camera.rotation.set(pitch,yaw,0);renderer.render(scene,camera);})();
+</script>
+</body>
+</html>
