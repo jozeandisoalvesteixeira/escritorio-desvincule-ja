@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escritório Desvincule Já – Le Quartier Boulevard</title>
-<meta name="claude:search" content="Site de apresentação do novo escritório de uma assessoria: capa com a fachada de vidro na galeria, voo de câmera pelo escritório controlado pelo scroll, planta 3D em corte com ambientes clicáveis, fotos realistas de cada sala e convite para agendar uma visita. Estilo vitrine imobiliária de alto padrão, em azul-marinho e dourado.">
+<meta name="claude:search" content="Site de apresentação do novo escritório de uma assessoria em uma galeria: capa com a fachada de vidro à noite, voo de câmera pelo escritório controlado pelo scroll, planta 3D em corte com ambientes clicáveis, fotos fotorrealistas e convite para agendar visita. Estilo editorial de arquitetura, em cinza-pedra, azul-marinho e dourado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#0F1E3D;--navy2:#16294F;--gold:#C9A24A;--gold2:#E3C27A;--bg:light-dark(#F6F3EC,#0B1530);--ink:light-dark(#14213D,#EEF0F5);--mut:light-dark(#5B6477,#A9B2C6);--card:light-dark(#FFFFFF,#13234A);--line:light-dark(#E4DED1,#22345E)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--stone:#E7E4DE;--paper:#F5F4F1;--navy:#13244A;--ink:#121B2E;--gold:#B8913E;--wood:#8A5A3B;--mut:#5E6472;--line:#CFCAC1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.05;margin:0;font-weight:600}
-em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--gold2)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--navy)}
-.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
-.btn:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:2px;background:var(--navy);color:#fff;text-decoration:none;font:600 15px Manrope,sans-serif;border:1px solid var(--navy);cursor:pointer}
+.btn.light{background:transparent;color:inherit;border-color:currentColor}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -26,60 +24,56 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <body>
 
 <style>
-header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
-header.on{background:rgba(11,21,48,.86);backdrop-filter:blur(10px)}
-header .wrap{display:flex;align-items:center;gap:14px;height:64px;color:#fff}
-header img{width:40px;height:40px;object-fit:contain}
-header b{font-weight:600;font-size:15px}
-header nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s,color .3s}
+header.on{background:rgba(245,244,241,.94);color:var(--ink);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:66px}
+header img{width:38px;height:38px;object-fit:contain}
+header .nm{font:400 22px "Instrument Serif",serif}
+header nav{margin-left:auto;display:flex;gap:24px;font-size:14px;font-weight:500}
 header nav a{text-decoration:none;opacity:.85}
 header .btn{min-height:38px;font-size:14px;white-space:nowrap}
-@media(max-width:760px){header nav{display:none}header .btn{margin-left:auto}}
+header.on .btn{background:var(--navy);color:#fff}
+header:not(.on) .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
+@media(max-width:820px){header nav{display:none}header .btn{margin-left:auto}}
 </style>
-<header id="top">
-  <div class="wrap">
-    <img src="img/logo.png" alt="">
-    <b>Desvincule Já Assessoria</b>
-    <nav><a href="#planta">Planta 3D</a><a href="planta/index.html">Planta baixa</a><a href="editor/index.html">3D editável</a><a href="tour/index.html">Tour 360°</a></nav>
-    <a class="btn" href="#visita">Agendar visita</a>
-  </div>
-</header>
+<header id="top"><div class="wrap">
+  <img src="img/logo.png" alt=""><span class="nm">Desvincule Já</span>
+  <nav><a href="#voo">O escritório</a><a href="#planta">Planta</a><a href="#ambientes">Ambientes</a><a href="planta/index.html">Planta baixa</a><a href="editor/index.html">3D editável</a><a href="tour/index.html">Tour 360°</a></nav>
+  <a class="btn" href="#visita">Agendar visita</a>
+</div></header>
 
 <style>
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#0B1530 url(img/hero.jpg) center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,48,.55) 0,rgba(11,21,48,0) 30%,rgba(11,21,48,.15) 55%,rgba(11,21,48,.92) 100%)}
-.hero .wrap{position:relative;padding-bottom:56px;width:100%}
-.hero p.k{margin:0 0 14px;color:var(--gold2);font-weight:600;font-size:15px}
-.hero h1{font-size:clamp(38px,6.4vw,76px);max-width:14ch}
-.hero .sub{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:26px;font-size:15px}
-.hero .sub span b{display:block;font-size:26px;font-weight:600}
-.hero .act{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#0C1426 url(img/hero.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,26,.45),rgba(8,13,26,0) 28%,rgba(8,13,26,0) 50%,rgba(8,13,26,.85))}
+.hero .wrap{position:relative;width:100%;padding-bottom:7svh;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(46px,7.4vw,104px)}
+.hero aside{border-left:1px solid rgba(255,255,255,.35);padding-left:22px;font-size:15px;color:#E4E7EE}
+.hero aside p{margin:0 0 18px;max-width:38ch}
+.hero dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 22px}
+.hero dt{color:#B9C0CE}.hero dd{margin:0;font-weight:600}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="hero">
   <div class="wrap">
-    <p class="k">Loja 309 · Le Quartier Boulevard · Taguatinga Norte</p>
-    <h1>Um escritório feito para <em>receber bem</em> cada cliente.</h1>
-    <div class="sub">
-      <span><b>87,56 m²</b>área total</span>
-      <span><b>3</b>salas de atendimento</span>
-      <span><b>8 lugares</b>na sala de reunião</span>
-      <span><b>100%</b>fachada em vidro</span>
-    </div>
-    <div class="act"><a class="btn" href="#voo">Entrar no escritório</a><a class="btn ghost" href="tour/index.html">Tour 360°</a></div>
+    <h1>Loja 309,<br>Le Quartier Boulevard</h1>
+    <aside>
+      <p>O novo escritório da Desvincule Já Assessoria: recepção, três salas de atendimento e sala de reunião, com fachada inteira em vidro voltada para a galeria.</p>
+      <dl><dt>Área</dt><dd>87,56 m²</dd><dt>Endereço</dt><dd>CNB 06, Lote 04 – Taguatinga Norte</dd></dl>
+      <a class="btn light" href="#voo">Entrar no escritório</a>
+    </aside>
   </div>
 </section>
-
 
 <style>
 .voo{position:relative;height:520vh;background:#05080F}
 .voo .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.voo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.voo .cap{position:absolute;left:0;right:0;bottom:12svh;color:#fff;text-align:center;padding:0 20px;transition:opacity .4s;text-shadow:0 2px 18px rgba(0,0,0,.6)}
-.voo .cap small{display:block;color:var(--gold2);font-weight:600;font-size:15px;margin-bottom:8px}
-.voo .cap b{display:block;font-size:clamp(30px,5vw,56px);font-weight:600;line-height:1.05}
-.voo .bar{position:absolute;left:20px;right:20px;bottom:24px;height:3px;background:rgba(255,255,255,.18);border-radius:3px}
-.voo .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px}
-.voo .ld{position:absolute;top:84px;left:50%;transform:translateX(-50%);color:#B9C3DA;font-size:13px}
+.voo canvas{position:absolute;inset:0;width:100%;height:100%}
+.voo .cap{position:absolute;left:24px;bottom:9svh;color:#fff;max-width:560px;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+.voo .cap small{display:block;font-size:15px;color:#E2D3AE;margin-bottom:6px}
+.voo .cap b{display:block;font:400 clamp(40px,6vw,76px)/1 "Instrument Serif",serif}
+.voo .bar{position:absolute;left:24px;right:24px;bottom:28px;height:2px;background:rgba(255,255,255,.2)}
+.voo .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.voo .ld{position:absolute;top:86px;left:24px;color:#B9C3DA;font-size:13px}
 </style>
 <section class="voo" id="voo" aria-label="Voo de câmera pelo escritório">
   <div class="pin">
@@ -91,48 +85,41 @@ header .btn{min-height:38px;font-size:14px;white-space:nowrap}
 </section>
 
 <style>
-.planta{background:radial-gradient(120% 90% at 30% 40%,#1A2E5C 0,#0B1530 70%);color:#fff;padding:90px 0 80px}
-.planta .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
-.planta h2{font-size:clamp(32px,4.4vw,52px)}
-.planta .head p{margin:0;color:#B9C3DA;max-width:46ch}
-.pg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:center}
+.planta{background:var(--stone);padding:110px 0 90px}
+.planta .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:34px}
+.planta h2{font-size:clamp(40px,5.4vw,72px)}
+.planta .head p{margin:0;color:var(--mut);max-width:44ch;justify-self:end}
+@media(max-width:820px){.planta .head{grid-template-columns:minmax(0,1fr)}.planta .head p{justify-self:start}}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px;align-items:start}
 @media(max-width:980px){.pg{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;perspective:1400px}
 .iso{position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.iso img{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55))}
+.iso img{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 34px rgba(19,36,74,.28))}
 .hs{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
-.hs i{position:absolute;inset:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
-.hs::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:pulse 2.2s infinite}
-.hs.on i{background:var(--gold);box-shadow:0 0 0 5px rgba(201,162,74,.35)}
-.hs span{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--navy);font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
-.hs:hover span,.hs.on span{opacity:1}
-@keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
-.card{background:rgba(15,30,61,.82);border:1px solid #2A4070;border-radius:18px;padding:24px;backdrop-filter:blur(8px)}
-.card .tag{display:inline-block;font-size:13px;color:var(--gold2);margin-bottom:6px}
-.card h3{font-size:32px}
-.card .nums{display:flex;gap:26px;margin:16px 0;padding:14px 0;border-block:1px solid #2A4070}
-.card .nums b{display:block;font-size:24px;font-weight:600}
-.card .nums span{font-size:13px;color:#A9B4CF}
-.card p{margin:0 0 14px;color:#C9D1E4;font-size:15px}
-.card ul{list-style:none;margin:0 0 18px;padding:0}
-.card li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #22355F;font-size:15px}
-.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--gold)}
+.hs i{position:absolute;inset:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--navy),0 0 0 6px rgba(255,255,255,.5)}
+.hs.on i{background:var(--gold);box-shadow:0 0 0 1px var(--navy),0 0 0 7px rgba(184,145,62,.3)}
+.hs span{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);white-space:nowrap;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.hs:hover span,.hs.on span,.hs:focus-visible span{opacity:1}
+.card{background:var(--paper);border-top:3px solid var(--navy);padding:26px 24px}
+.card .tag{display:block;font-size:14px;color:var(--wood);margin-bottom:4px}
+.card h3{font-size:40px}
+.card .nums{display:flex;gap:30px;margin:16px 0;padding:12px 0;border-block:1px solid var(--line)}
+.card .nums b{display:block;font:400 28px/1.1 "Instrument Serif",serif}
+.card .nums span{font-size:13px;color:var(--mut)}
+.card p{margin:0 0 14px;color:#38404F;font-size:15px}
+.card ul{list-style:none;margin:0 0 20px;padding:0;font-size:15px}
+.card li{padding:7px 0;border-bottom:1px solid var(--line)}
 .card .act{display:flex;gap:10px;flex-wrap:wrap}
-.card .btn.ghost{color:#fff}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:22px;padding-bottom:4px;scrollbar-width:none}
-.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2F4778;background:transparent;color:#DCE2EF;font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer}
-.tabs button.on{background:#fff;color:var(--navy);border-color:#fff}
+.card .btn.light{color:var(--navy)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:26px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Manrope,sans-serif;cursor:pointer;border-radius:2px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 </style>
 <section class="planta" id="planta">
   <div class="wrap">
-    <div class="head">
-      <h2>A planta, <em>em corte</em>.</h2>
-      <p>Toque em um ponto da planta para conhecer cada ambiente: medidas, móveis e fotos.</p>
-    </div>
+    <div class="head"><h2>A planta em corte</h2><p>Toque em um ponto da maquete para ver as medidas, os móveis e a foto de cada ambiente.</p></div>
     <div class="pg">
-      <div class="stage" id="stage">
-        <div class="iso" id="iso"><img src="img/iso.webp" alt="Planta 3D em corte do escritório com recepção, três salas, corredor e sala de reunião" width="1920" height="1200"><div id="hs"></div></div>
-      </div>
+      <div class="stage" id="stage"><div class="iso" id="iso"><img src="img/iso.webp" alt="Maquete 3D em corte do escritório com recepção, três salas, corredor e sala de reunião" width="1920" height="1200"><div id="hs"></div></div></div>
       <aside class="card" id="card" aria-live="polite"></aside>
     </div>
     <div class="tabs" id="tabs"></div>
@@ -140,86 +127,93 @@ header .btn{min-height:38px;font-size:14px;white-space:nowrap}
 </section>
 
 <style>
-.amb{padding:90px 0}
-.amb h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:10px}
-.amb .lead{color:var(--mut);margin:0 0 28px;max-width:60ch}
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
-.rail figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start;cursor:zoom-in}
-.rail img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;background:#1A2E5C}
-.rail figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;font-size:15px}
-.rail figcaption b{font-weight:600}
-.rail figcaption span{color:var(--mut)}
-.nav2{display:flex;gap:10px;margin-top:16px}
-.nav2 button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.ambientes{padding:110px 0}
+.ambientes h2{font-size:clamp(40px,5.4vw,72px);margin-bottom:40px;max-width:14ch}
+#amb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+#amb figure{margin:0;cursor:zoom-in}
+#amb .f0{grid-column:1/5;grid-row:span 2}
+#amb .f1{grid-column:5/7}
+#amb .f2{grid-column:5/7}
+#amb .f3{grid-column:1/7}
+#amb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:var(--stone)}
+#amb .f0 img{aspect-ratio:auto;height:calc(100% - 52px)}
+#amb .f3 img{aspect-ratio:21/8}
+#amb figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 0;font-size:14px;color:var(--mut)}
+#amb figcaption b{font:400 22px/1.1 "Instrument Serif",serif;color:var(--ink)}
+@media(max-width:820px){#amb{grid-template-columns:minmax(0,1fr)}#amb figure{grid-column:1/-1!important;grid-row:auto!important}#amb .f0 img{height:auto;aspect-ratio:16/10}#amb figcaption{flex-direction:column;gap:2px}}
 </style>
-<section class="amb" id="ambientes">
+<section class="ambientes" id="ambientes">
   <div class="wrap">
-    <h2>Cada ambiente, <em>como vai ficar</em>.</h2>
-    <p class="lead">Imagens renderizadas a partir do projeto, com o piso cerâmico escolhido, a paleta azul-marinho e dourado e os móveis definidos.</p>
-    <div class="rail" id="rail"></div>
-    <div class="nav2"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Próxima">›</button></div>
+    <h2>Como cada ambiente vai ficar</h2>
+    <div id="amb"></div>
+    <p style="margin:18px 0 0;font-size:13px;color:var(--mut)">Imagens ilustrativas feitas a partir do projeto e refinadas com IA; detalhes podem variar na obra.</p>
   </div>
 </section>
 
 <style>
-.ficha{background:var(--card);border-block:1px solid var(--line);padding:80px 0}
-.ficha h2{font-size:clamp(30px,4vw,46px);margin-bottom:30px}
-.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.fg div{background:var(--card);padding:22px}
-.fg b{display:block;font-size:30px;font-weight:600;color:light-dark(var(--navy),#fff)}
-.fg b small{font-size:16px;color:var(--gold)}
-.fg span{color:var(--mut);font-size:15px}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
-.links a{display:block;text-decoration:none;padding:20px 22px;border-radius:16px;background:var(--navy);color:#fff}
-.links a b{display:block;font-size:18px;font-weight:600}
-.links a span{color:#B9C3DA;font-size:14px}
-.links a:hover{background:var(--navy2)}
+.ficha{background:var(--navy);color:#fff;padding:100px 0}
+.ficha .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+@media(max-width:820px){.ficha .g{grid-template-columns:minmax(0,1fr);gap:30px}}
+.ficha h2{font-size:clamp(40px,5vw,64px)}
+.ficha dl{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.ficha dt,.ficha dd{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.22);margin:0}
+.ficha dt{color:#C9CFDC}
+.ficha dd{font-weight:500}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:56px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.22)}
+.links a{display:block;padding:24px;background:var(--navy);text-decoration:none}
+.links a b{display:block;font:400 30px/1.1 "Instrument Serif",serif;margin-bottom:6px}
+.links a span{color:#C9CFDC;font-size:14px}
+.links a:hover{background:#1A2F5C}
+@media(max-width:820px){.links{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="ficha" id="ficha">
   <div class="wrap">
-    <h2>Ficha técnica</h2>
-    <div class="fg">
-      <div><b>87,56 <small>m²</small></b><span>5,50 × 15,92 m, loja com fachada e lateral em vidro</span></div>
-      <div><b>3 + 1</b><span>salas de atendimento de 10,67 m² e sala de reunião de 18,26 m²</span></div>
-      <div><b>5</b><span>portas de vidro de correr, entrada com 2 folhas</span></div>
-      <div><b>10</b><span>sprinklers existentes em 2 linhas, alarme sem fio por ambiente</span></div>
-      <div><b>72 × 72</b><span>piso cerâmico esmaltado cód. 75010, com rodapé</span></div>
-      <div><b>17</b><span>painéis de LED embutidos no forro de gesso</span></div>
+    <div class="g">
+      <h2>O que tem no projeto</h2>
+      <dl>
+        <dt>Área total</dt><dd>87,56 m², loja de 5,50 × 15,92 m</dd>
+        <dt>Ambientes</dt><dd>Recepção, 3 salas de atendimento de 10,67 m², corredor lateral e sala de reunião de 18,26 m²</dd>
+        <dt>Portas</dt><dd>Todas de correr, em vidro temperado; entrada com 2 folhas</dd>
+        <dt>Piso</dt><dd>Cerâmico esmaltado 72 × 72 cód. 75010, com rodapé</dd>
+        <dt>Iluminação</dt><dd>17 painéis de LED embutidos no forro de gesso</dd>
+        <dt>Segurança</dt><dd>10 sprinklers existentes em 2 linhas e alarme sem fio em cada ambiente</dd>
+      </dl>
     </div>
     <div class="links">
-      <a href="tour/index.html"><b>Tour 360°</b><span>Olhe em volta em cada ambiente</span></a>
-      <a href="editor/index.html"><b>3D editável</b><span>Troque móveis, cores e acabamentos</span></a>
       <a href="planta/index.html"><b>Planta baixa</b><span>Medidas, portas, sprinklers e interruptores</span></a>
+      <a href="editor/index.html"><b>3D editável</b><span>Troque móveis, cores e acabamentos</span></a>
+      <a href="tour/index.html"><b>Tour 360°</b><span>Olhe em volta em cada ambiente</span></a>
     </div>
   </div>
 </section>
 
 <style>
-.visita{position:relative;color:#fff;padding:110px 0;background:#0B1530 url(img/r_reuniao.jpg) center/cover}
-.visita::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,21,48,.94) 0,rgba(11,21,48,.7) 55%,rgba(11,21,48,.35) 100%)}
+.visita{position:relative;color:#fff;padding:130px 0;background:#0C1426 url(img/r_reuniao.jpg) center/cover}
+.visita::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,17,34,.92),rgba(10,17,34,.55) 60%,rgba(10,17,34,.25))}
 .visita .wrap{position:relative}
-.visita h2{font-size:clamp(36px,5vw,60px);max-width:13ch}
-.visita p{color:#C9D1E4;max-width:46ch;margin:18px 0 28px}
-.visita .act{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.visita small{color:#B9C3DA;font-size:14px}
-footer{background:#081026;color:#8E99B4;font-size:14px;padding:26px 0}
+.visita h2{font-size:clamp(44px,6vw,84px);max-width:12ch}
+.visita p{color:#D5DAE4;max-width:44ch;margin:18px 0 30px}
+.visita .act{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.visita .btn{background:#fff;color:var(--navy);border-color:#fff}
+.visita small{color:#C9CFDC;font-size:14px}
+footer{background:var(--ink);color:#9AA3B5;font-size:14px;padding:26px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 <section class="visita" id="visita">
   <div class="wrap">
-    <h2>Agende uma visita ao <em>novo escritório</em>.</h2>
-    <p>Atendimento para cancelamento e devolução de seguros embutidos em financiamentos, agora em um espaço próprio no Le Quartier Boulevard.</p>
+    <h2>Venha conhecer o novo escritório</h2>
+    <p>Atendimento para cancelamento e devolução de seguros embutidos em financiamentos, agora em espaço próprio no Le Quartier Boulevard.</p>
     <div class="act"><a class="btn" href="https://wa.me/5561992067405?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20visita%20ao%20escrit%C3%B3rio%20da%20Desvincule%20J%C3%A1.">Agendar pelo WhatsApp</a><small>(61) 99206-7405 · CNB 06, Lote 04, Loja 309 – Taguatinga Norte</small></div>
   </div>
 </section>
-<footer><div class="wrap"><span>Desvincule Já Assessoria · CNPJ 51.777.249/0001-49</span><span>Imagens ilustrativas do projeto, refinadas com IA. Sofá e poltrona: modelos 3D Wayfair (CC BY 4.0).</span></div></footer>
+<footer><div class="wrap"><span>Desvincule Já Assessoria · CNPJ 51.777.249/0001-49</span><span>Sofá e poltrona: modelos 3D Wayfair (CC BY 4.0)</span></div></footer>
 
 <style>
-.lb{position:fixed;inset:0;z-index:50;background:rgba(5,10,24,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,22,.94);display:none;align-items:center;justify-content:center;padding:20px}
 .lb.on{display:flex}
-.lb img{max-width:100%;max-height:84vh;border-radius:12px}
-.lb p{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;margin:0;font-weight:600}
-.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
+.lb img{max-width:100%;max-height:84vh}
+.lb p{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;margin:0;font:400 24px "Instrument Serif",serif}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto do ambiente"><img id="lbi" alt=""><p id="lbt"></p><button id="lbx" aria-label="Fechar">×</button></div>
 
@@ -237,7 +231,7 @@ const R=[
 const $=i=>document.getElementById(i);
 let cur='recepcao';
 function show(k){cur=k;const r=R.find(x=>x.k===k);
- $('card').innerHTML=`<span class="tag">${r.tag}</span><h3>${r.n}</h3><div class="nums"><div><b>${r.a}</b><span>área</span></div><div><b>${r.d}</b><span>medidas</span></div></div><p>${r.p}</p><ul>${r.it.map(x=>`<li>${x}</li>`).join('')}</ul><div class="act"><button class="btn" id="foto">Ver foto</button><a class="btn ghost" href="tour/index.html#${r.t}">Tour 360°</a></div>`;
+ $('card').innerHTML=`<span class="tag">${r.tag}</span><h3>${r.n}</h3><div class="nums"><div><b>${r.a}</b><span>área</span></div><div><b>${r.d}</b><span>medidas</span></div></div><p>${r.p}</p><ul>${r.it.map(x=>`<li>${x}</li>`).join('')}</ul><div class="act"><button class="btn" id="foto">Ver foto</button><a class="btn light" href="tour/index.html#${r.t}">Tour 360°</a></div>`;
  $('foto').onclick=()=>openLb(r);
  document.querySelectorAll('.hs').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));}
@@ -248,12 +242,9 @@ show(cur);
 const st=$('stage'),iso=$('iso'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 iso.style.transform='rotateX(8deg)';
 if(!rm){st.addEventListener('pointermove',e=>{const b=st.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;iso.style.transform=`rotateX(${8-y*8}deg) rotateY(${x*10}deg)`});st.addEventListener('pointerleave',()=>iso.style.transform='rotateX(8deg)');}
-const G=[['r_recepcao','Recepção','25,30 m²'],['r_sala','Sala de atendimento','10,67 m²'],['r_reuniao','Sala de reunião','18,26 m²'],['r_corredor','Corredor lateral','12,00 m²'],['hero','Fachada na galeria','Loja 309']];
-$('rail').innerHTML=G.map(g=>`<figure data-i="${g[0]}" data-n="${g[1]}"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><figcaption><b>${g[1]}</b><span>${g[2]}</span></figcaption></figure>`).join('');
-document.querySelectorAll('.rail figure').forEach(f=>f.onclick=()=>openLb({img:f.dataset.i,n:f.dataset.n}));
-const rail=$('rail'),step=()=>rail.firstElementChild.getBoundingClientRect().width+18;
-$('prev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});$('next').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});rail.tabIndex=0;
+const G=[['r_recepcao','Recepção','Balcão, ripado e o painel da marca · 25,30 m²'],['r_reuniao','Sala de reunião','Mesa para 8 e TV 55" · 18,26 m²'],['r_sala','Sala de atendimento','Três salas iguais · 10,67 m² cada'],['r_corredor','Corredor','Lateral em vidro para a galeria · 12,00 m²']];
+$('amb').innerHTML=G.map((g,k)=>`<figure class="f${k}" data-i="${g[0]}" data-n="${g[1]}" tabindex="0"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><figcaption><b>${g[1]}</b><span>${g[2]}</span></figcaption></figure>`).join('');
+document.querySelectorAll('#amb figure').forEach(f=>{f.onclick=()=>openLb({img:f.dataset.i,n:f.dataset.n});f.onkeydown=e=>{if(e.key==='Enter')f.click()}});
 function openLb(r){$('lbi').src=`img/${r.img}.jpg`;$('lbi').alt=r.n;$('lbt').textContent=r.n;$('lb').classList.add('on');$('lbx').focus();}
 $('lbx').onclick=()=>$('lb').classList.remove('on');$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')});
